@@ -1,5 +1,7 @@
 package org.example.project.data
 
+import kotlinx.datetime.Instant
+
 data class Article(
     val id: Long,
     val title: String,
@@ -7,6 +9,6 @@ data class Article(
     val imageUrl: String,
     val newsSite: String,
     val summary: String,
-    val publishedAt: String,
-    val updatedAt: String,
+    val publishedAt: Instant,
+    val updatedAt: Instant,
 )

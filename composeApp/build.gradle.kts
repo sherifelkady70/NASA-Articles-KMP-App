@@ -54,6 +54,8 @@ kotlin {
     }
     
     sourceSets {
+        iosArm64()
+        iosSimulatorArm64()
         val desktopMain by getting
         
         androidMain.dependencies {
