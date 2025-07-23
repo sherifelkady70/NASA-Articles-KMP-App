@@ -1,8 +1,9 @@
 package org.example.project.data
 
 import kotlinx.datetime.Instant
+import kotlin.time.ExperimentalTime
 
-data class Article(
+data class Article @OptIn(ExperimentalTime::class) constructor(
     val id: Long,
     val title: String,
     val url: String,

@@ -1,11 +1,19 @@
 package org.example.project
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import multiplateform_app.composeapp.generated.resources.Res
+import org.example.project.ui.screen_components.ArticleListContent
+import org.example.project.ui.screen_components.ArticlesScreen
+import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -17,12 +25,16 @@ fun App() {
             topBar = {
                 TopAppBar(
                     title = {
-                        Text(text = "Space Flight News")
+                        Text(text = "stringResource(Res.string.app_name")
                     }
                 )
             }
         ) { innerPadding ->
-
+            Box(
+                modifier = Modifier.fillMaxSize().padding(innerPadding)
+            ){
+                ArticlesScreen()
+            }
         }
     }
 }
