@@ -9,9 +9,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import multiplateform_app.composeapp.generated.resources.Res
-import org.example.project.ui.screen_components.ArticleListContent
+import multiplateform_app.composeapp.generated.resources.app_name
 import org.example.project.ui.screen_components.ArticlesScreen
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
@@ -25,7 +24,7 @@ fun App() {
             topBar = {
                 TopAppBar(
                     title = {
-                        Text(text = "stringResource(Res.string.app_name")
+                        Text(text = stringResource(Res.string.app_name) )
                     }
                 )
             }
