@@ -3,7 +3,7 @@ package org.example.project.ui.screen_components
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import kotlinx.datetime.Instant
-import org.example.project.data.Article
+import org.example.project.data.models.Article
 import kotlin.time.ExperimentalTime
 
 @OptIn(ExperimentalTime::class)
