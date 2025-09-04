@@ -6,8 +6,9 @@ import kotlinx.serialization.Serializable
 
 
 
+@Serializable
 data class ArticleListResponse(
-    val articles : List<Article>
+    val results : List<Article>
 )
 @Serializable
 data class Article(

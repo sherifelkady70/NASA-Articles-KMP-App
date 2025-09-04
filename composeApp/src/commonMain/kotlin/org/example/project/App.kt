@@ -11,28 +11,32 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import multiplateform_app.composeapp.generated.resources.Res
 import multiplateform_app.composeapp.generated.resources.app_name
+import org.example.project.data.koin_module.koinConfig
 import org.example.project.ui.screen_components.ArticlesScreen
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import org.koin.compose.KoinApplication
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 @Preview
 fun App() {
-    AppTheme {
-        Scaffold (
-            topBar = {
-                TopAppBar(
-                    title = {
-                        Text(text = stringResource(Res.string.app_name) )
-                    }
-                )
-            }
-        ) { innerPadding ->
-            Box(
-                modifier = Modifier.fillMaxSize().padding(innerPadding)
-            ){
-                ArticlesScreen()
+    KoinApplication(koinConfig) {
+        AppTheme {
+            Scaffold(
+                topBar = {
+                    TopAppBar(
+                        title = {
+                            Text(text = stringResource(Res.string.app_name))
+                        }
+                    )
+                }
+            ) { innerPadding ->
+                Box(
+                    modifier = Modifier.fillMaxSize().padding(innerPadding)
+                ) {
+                    ArticlesScreen()
+                }
             }
         }
     }

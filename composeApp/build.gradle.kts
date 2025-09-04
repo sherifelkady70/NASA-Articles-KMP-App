@@ -80,6 +80,7 @@ kotlin {
             implementation(libs.ktor.client.content.negotiation)
             implementation(libs.ktor.serialization.kotlinx.json)
             implementation(libs.koin.compose.viewmodel)
+            implementation("io.ktor:ktor-client-logging:3.2.1")
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

@@ -1,49 +1,69 @@
 package org.example.project.ui.screen_components
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.datetime.Instant
 import org.example.project.data.models.Article
+import org.example.project.ui.view_model.ArticlesViewModel
+import org.koin.compose.viewmodel.koinViewModel
 import kotlin.time.ExperimentalTime
 
 @OptIn(ExperimentalTime::class)
 @Composable
 fun ArticlesScreen(){
-
-    val articles = remember {
-        listOf(
-            Article(
-                id = 28392,
-                title = "SpaceX launches UAE’s Thuraya-4 mobile connectivity satellite",
-                url = "https://spacenews.com/spacex-launches-uaes-thuraya-4-mobile-connectivity-satellite/",
-                imageUrl = "https://i0.wp.com/spacenews.com/wp-content/uploads/2025/01/Thuraya-4-scaled.jpg?fit=1024%2C635&quality=89&ssl=1",
-                newsSite = "SpaceNews",
-                summary = "SpaceX launched the Thuraya-4 voice and data connectivity satellite Jan. 3 for Space42, the United Arab Emirates’ recently formed AI-powered space technology champion.\r\nThe post SpaceX launches UAE’s Thuraya-4 mobile connectivity satellite appeared first on SpaceNews.",
-                publishedAt = Instant.parse("2025-01-04T02:04:26Z"),
-                updatedAt = Instant.parse("2025-01-04T08:35:00.677975Z"),
-            ),
-            Article(
-                id = 28391,
-                title = "NASA sees strong support for strategy to maintain continuous human presence in LEO",
-                url = "https://spacenews.com/nasa-sees-strong-support-for-strategy-to-maintain-continuous-human-presence-in-leo/",
-                imageUrl = "https://i0.wp.com/spacenews.com/wp-content/uploads/2024/12/54209298773_f912740933_k.jpg?fit=1024%2C683&quality=89&ssl=1",
-                newsSite = "SpaceNews",
-                summary = "NASA’s deputy administrator says there is nearly unanimous support for its LEO microgravity strategy that endorses keeping humans in orbit continuously.\nThe post NASA sees strong support for strategy to maintain continuous human presence in LEO appeared first on SpaceNews.",
-                publishedAt = Instant.parse("2025-01-03T23:54:59Z"),
-                updatedAt = Instant.parse("2025-01-04T00:00:25.390033Z"),
-            ),
-            Article(
-                id = 28390,
-                title = "SpaceX achieves record-breaking 2024, looks ahead to 2025",
-                url = "https://www.nasaspaceflight.com/2025/01/spacex-roundup-2024/",
-                imageUrl = "https://www.nasaspaceflight.com/wp-content/uploads/2025/01/SpaceX-in-2024-collage.png",
-                newsSite = "NASASpaceflight",
-                summary = "SpaceX is gearing up for another record-breaking year in 2025 after surpassing all previous record-breaking…\nThe post SpaceX achieves record-breaking 2024, looks ahead to 2025 appeared first on NASASpaceFlight.com.",
-                publishedAt = Instant.parse("2025-01-03T22:24:00Z"),
-                updatedAt = Instant.parse("2025-01-03T23:20:12.779937Z"),
-            ),
-        )
+    val viewModel = koinViewModel<ArticlesViewModel>()
+    val state = viewModel.articlesState.collectAsStateWithLifecycle()
+    
+    when {
+        state.value.isLoading -> {
+            Box(
+                modifier = androidx.compose.ui.Modifier.fillMaxSize(),
+                contentAlignment = androidx.compose.ui.Alignment.Center
+            ) {
+                CircularProgressIndicator()
+            }
+        }
+        state.value.error != null -> {
+           ErrorScreen(state.value.error!!,viewModel)
+        }
+        else -> {
+            ArticleListContent(state.value.articlesListState)
+        }
     }
+}
 
-    ArticleListContent(articles)
+
+@Composable
+fun ErrorScreen(message : String , viewModel : ArticlesViewModel){
+    Column(
+        modifier = androidx.compose.ui.Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally
+    ) {
+        Text(
+            text = "Error: $message",
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.error
+        )
+        Button(
+            onClick = { viewModel.retry() },
+            modifier = androidx.compose.ui.Modifier.padding(top = 16.dp)
+        ) {
+            Text("Retry")
+        }
+    }
 }
