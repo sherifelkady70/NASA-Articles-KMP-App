@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.format
@@ -33,6 +34,10 @@ fun ArticleItem(
             verticalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.fillMaxSize().padding(16.dp)
         ) {
+            AsyncImage(
+                model = article.imageUrl,
+                contentDescription = null,
+            )
             Text(
                 text = article.title,
                 maxLines = 2,
